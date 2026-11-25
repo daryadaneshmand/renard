@@ -148,7 +148,7 @@ const MEASURE = ({ speed, crossings }) => {
     crossings: out.done, simMinutes: +(steps * dt / 60).toFixed(0), aspect: +S.aspect.toFixed(2), counts: out.count, sawInWindow: out.sizes, kinds: out.kinds,
     arrive: tri(out.arrive), leave: tri(out.leave), span: tri(out.span),
     allPct: pct(out.t.all, out.t.any), halfPct: pct(out.t.half, out.t.any), stackedPct: pct(out.t.stacked, out.t.both), doubledPct: pct(out.t.doubled, out.t.both), inStepPct: pct(out.t.inStep, out.t.pairs),
-    gap: tri(out.gap), heading: tri(out.heading), size: tri(out.size), late: tri(out.late), pace: out.wob.map(v => +v.toFixed(3)),
+    gap: tri(out.gap), heading: tri(out.heading), size: tri(out.size), late: tri(out.late), pace: out.wob.map(v => +v.toFixed(3)), bounds: W.PACE,
     nopath: out.nopath, alone: [...new Set(out.alone)], waitSeen: out.waitSeen, popsIn: out.popsIn, popsOut: out.popsOut, stops: out.stops, flips: out.flips,
     logNopath: W.log.filter(e => e.ev === 'nopath').length,
   };
@@ -216,7 +216,8 @@ const NORMAL = ({ minutes, SCHOOLED }) => {
       const sizes = Object.keys(r.counts).map(Number);
       check(!r.alone.length && !r.waitSeen && !r.popsIn && !r.popsOut && !r.stops && !r.flips && r.crossings >= n && !p.errs.length, `${slug} ${speed}x ${w}x${h} rules held`);
       check(sizes.length === 1 && sizes[0] === size, `${slug} ${speed}x ${w}x${h} every crossing the full ${size}: ${JSON.stringify(r.counts)}`);
-      check(r.pace[0] >= .78 - 1e-6 && r.pace[1] <= 1.22 + 1e-6, `${slug} ${speed}x ${w}x${h} pace stays where coveredFor counts on it`);
+      // W.PACE: .78 to 1.22 with ?lively=0, as before. Lively, a follower goes as a burst or glide takes it, within these; coveredFor counts on the leader's leash
+      check(r.pace[0] >= r.bounds.min - 1e-6 && r.pace[1] <= r.bounds.max + 1e-6, `${slug} ${speed}x ${w}x${h} pace stays within ${r.bounds.min} to ${r.bounds.max}: ${r.pace}`);
       await p.context().close();
     }
   }

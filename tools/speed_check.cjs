@@ -57,7 +57,7 @@ const { chromium } = require('playwright');
           const q = prev.get(a);
           if (q) {
             if (a.s < q.s || a.phase < q.phase) back++;
-            maxStepRatio = Math.max(maxStepRatio, (a.s - q.s) / (a.v * dt * 1.22 * 4));
+            maxStepRatio = Math.max(maxStepRatio, (a.s - q.s) / (a.v * dt * W.PACE.max * 4));   // the fastest pace a fish may go: 1.22 with ?lively=0, LIVELY.most lively
           }
           prev.set(a, { s: a.s, phase: a.phase });
         }

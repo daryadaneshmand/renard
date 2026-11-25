@@ -1,0 +1,43 @@
+{
+ "title": "File:Poissons, ecrevisses et crabes 1754 (7198215).jpg",
+ "folio": "Fol. 22",
+ "black_test": true,
+ "fish": [
+  {
+   "name": "Aagie van Enchuysen",
+   "number": 119,
+   "facing": "left",
+   "at": [1000, 1100],
+   "type": "deep"
+  },
+  {
+   "name": "Orangcaay",
+   "number": 120,
+   "facing": "left",
+   "at": [1200, 2000],
+   "type": "wrasse"
+  },
+  {
+   "name": "Parallelogram",
+   "number": 121,
+   "facing": "left",
+   "at": [700, 2800],
+   "type": "deep"
+  },
+  {
+   "name": "Tontelton",
+   "number": 122,
+   "facing": "left",
+   "at": [2000, 2700],
+   "type": "deep"
+  },
+  {
+   "name": "Dorades Dauphin",
+   "number": 123,
+   "facing": "left",
+   "at": [1200, 3600],
+   "type": "fusiform"
+  }
+ ],
+ "leaf": 63
+}

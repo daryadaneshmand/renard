@@ -247,7 +247,12 @@
   "7198215": {
    "leaf": 63,
    "score": 0.718,
-   "next": 0.117
+   "next": 0.117,
+   "verified": "full scan",
+   "commons_px_per_harvard_px": 1.0125,
+   "rotation_deg": 0.42,
+   "plate_ncc": 0.74,
+   "folio": "Fol. 22"
   },
   "7198228": {
    "leaf": 65,
